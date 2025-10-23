@@ -1,0 +1,32 @@
+{
+  "blocks": {
+    "languageVersion": 0,
+    "blocks": [
+      {
+        "type": "event_whenstart",
+        "id": "start1",
+        "next": {
+          "block": {
+            "type": "turn_on_led",
+            "id": "led1",
+            "fields": {"PIN": 13},
+            "next": {
+              "block": {
+                "type": "wait_ms",
+                "id": "wait1",
+                "fields": {"MS": 1000},
+                "next": {
+                  "block": {
+                    "type": "turn_off_led",
+                    "id": "led2",
+                    "fields": {"PIN": 13}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

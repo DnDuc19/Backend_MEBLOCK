@@ -1,0 +1,30 @@
+backend/
+│
+├── main.py
+│
+├── api/
+│   ├── blockly.py          # Nhận và phản hồi JSON từ frontend Blockly
+│   ├── upload.py           # Tìm thiết bị, biên dịch, nạp code xuống thiết bị
+│   ├── ai.py               # Gọi model AI hoặc gợi ý AI cho code
+│   └── auth.py             # Đăng nhập, đăng ký, xác thực người dùng
+│
+├── services/
+│   ├── block_to_code.py    # Xử lý JSON block thành cấu trúc code trung gian
+│   ├── code_generator.py   # Sinh mã C++/Python hoàn chỉnh và lưu file
+│   ├── device_service.py   # Kết nối và nạp code xuống thiết bị (ESP32, STM32...)       
+│   ├── compile_service.py  # Biên dịch code (ví dụ: Arduino CLI hoặc PlatformIO)
+│   └── db_service.py       # Kết nối, đọc/ghi dữ liệu với database
+│
+├── models/
+│   ├── user.py             # Định nghĩa model user, quyền truy cập
+│   ├── project.py          # Lưu thông tin project, file code, trạng thái biên dịch
+│   ├── block.py            # Mô tả cấu trúc block JSON để dễ debug/lưu trữ
+│   └── upload_log.py       # Ghi log quá trình nạp code
+│
+├── data/
+│   ├── uploads/            # File code người dùng tải lên
+│   ├── output/             # Code được sinh ra (.py, .ino, .cpp...)
+│   └── logs/               # Log nạp code, log AI, log hệ thống
+│
+├── config.py               # Config chung: path, setting thiết bị, DB URI, API key
+└── requirements.txt        # Các thư viện Python (FastAPI, pyserial, platformio, v.v.)
