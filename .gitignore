@@ -1,0 +1,13 @@
+# Bỏ qua thư mục cache của Python
+__pycache__/
+*.pyc
+
+# Bỏ qua các tệp môi trường (rất quan trọng)
+.env
+
+# Bỏ qua các thư mục môi trường ảo
+venv/
+*.venv
+
+# Bỏ qua thư mục cấu hình của IDE (PyCharm, v.v.)
+.idea/
